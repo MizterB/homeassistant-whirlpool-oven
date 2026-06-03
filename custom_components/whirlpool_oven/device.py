@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from aiohttp import ClientSession
 from whirlpool.auth import Auth
 from whirlpool.backendselector import BackendSelector
-from whirlpool.oven import Cavity, Oven
+from whirlpool.oven import Cavity, CookMode, Oven
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.event import async_track_time_interval
@@ -188,3 +188,17 @@ class WhirlpoolOvenDevice(DataUpdateCoordinator):
     async def turn_off_light(self, cavity: Cavity) -> None:
         """Turn off an oven cavity light."""
         await self.oven.set_light(False, cavity)
+
+    def raw_cook_mode(self, cavity: Cavity) -> CookMode:
+        """Return the raw CookMode enum of an oven cavity."""
+        return self.oven.get_cook_mode(cavity)
+
+    async def set_cook(
+        self, cavity: Cavity, mode: CookMode, target_temp: float
+    ) -> None:
+        """Start cooking in a cavity with the given mode and target temp (°C)."""
+        await self.oven.set_cook(mode=mode, target_temp=target_temp, cavity=cavity)
+
+    async def stop_cook(self, cavity: Cavity) -> None:
+        """Stop cooking in an oven cavity."""
+        await self.oven.stop_cook(cavity)
