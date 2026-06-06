@@ -7,6 +7,9 @@ This custom integration only provides additional support for ovens (ranges, stov
 
 I've created this as a custom integration because updating the built-in `whirlpool` integration would have been messy. The current code does not easily extend to accomodate mutiple appliance types, or multiple entity types for those appliances. One of the goals of this integration is provide an extensible foundation for all Whirlpool appliances. It will start with ovens, but in time, the other appliance types could be re-integrated as well.
 
+# NOW IN HA 2025.11!
+Portions of this oven code have been merged into the official Whirlpool integration as of the 2025.11.  Please use the code there and report any issues in that repository.
+
 # Installation via HACS
 
 This custom component can be integrated into [HACS](https://github.com/hacs/integration), so you can track future updates. If you have do not have have HACS installed, please see [their installation guide](https://hacs.xyz/docs/installation/manual).
